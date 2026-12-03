@@ -77,7 +77,7 @@ jobs:
         with:
           python-version: "3.14"
       - run: python scripts/build_release.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: entity_audit_log
           path: dist/entity_audit_log.zip
