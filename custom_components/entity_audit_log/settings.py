@@ -53,6 +53,7 @@ VALIDATORS: dict[str, Any] = {
     "classify_device_changes": bool,
     # Filtering
     "noise_filtering": bool,
+    "record_read_only_calls": bool,
     "restrict_to_included": bool,
     "included_domains": _str_list,
     "excluded_domains": _str_list,
@@ -94,6 +95,7 @@ class Settings:
     classify_device_changes: bool = False
 
     noise_filtering: bool = True
+    record_read_only_calls: bool = False
     restrict_to_included: bool = False
     included_domains: list[str] = field(default_factory=list)
     excluded_domains: list[str] = field(default_factory=list)

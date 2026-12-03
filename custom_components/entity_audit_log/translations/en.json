@@ -57,6 +57,7 @@
         "title": "Entity filtering",
         "data": {
           "noise_filtering": "Default noise filtering",
+          "record_read_only_calls": "Record read-only service calls (list, get)",
           "restrict_to_included": "Audit only included domains and entities",
           "included_domains": "Included domains",
           "excluded_domains": "Excluded domains",

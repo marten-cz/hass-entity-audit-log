@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from homeassistant.core import Context, HomeAssistant
+import pytest
+from homeassistant.core import Context, HomeAssistant, SupportsResponse
 from homeassistant.helpers import area_registry as ar
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
@@ -310,3 +311,47 @@ async def test_rate_protection_leaves_a_marker(hass: HomeAssistant, freezer):
     assert marker["metadata"]["total"] == 25
     assert audit.runtime.engine.counters["rate_limited"] == 25
     await hass.config_entries.async_unload(audit.entry.entry_id)
+
+
+@pytest.mark.parametrize("record_reads", [False, True])
+async def test_read_only_calls(hass: HomeAssistant, users, record_reads):
+    martin, _ = users
+    audit = await setup_audit(hass, record_read_only_calls=record_reads)
+
+    async def handler(call):
+        return {}
+
+    hass.services.async_register("delayed_action", "list", handler)
+    hass.services.async_register("custom", "get_config", handler)
+    hass.services.async_register(
+        "custom", "history", handler, supports_response=SupportsResponse.ONLY
+    )
+    hass.services.async_register("custom", "getaway", handler)
+    for domain, service in (("delayed_action", "list"), ("custom", "get_config")):
+        await hass.services.async_call(domain, service, blocking=True, context=ctx(martin))
+    await hass.services.async_call(
+        "custom", "history", blocking=True, context=ctx(martin), return_response=True
+    )
+    await hass.services.async_call("custom", "getaway", blocking=True, context=ctx(martin))
+    recorded = {record["service_name"] for record in await audit.records()}
+    assert recorded == (
+        {"list", "get_config", "history", "getaway"} if record_reads else {"getaway"}
+    )
+    await hass.config_entries.async_unload(audit.entry.entry_id)
+
+
+async def test_change_caused_by_a_read_only_call_is_still_recorded(
+    hass: HomeAssistant, users, audit
+):
+    martin, _ = users
+    hass.states.async_set("switch.pump", "off")
+
+    async def handler(call):
+        hass.states.async_set("switch.pump", "on", context=call.context)
+
+    hass.services.async_register("custom", "get_and_start", handler)
+    await hass.services.async_call("custom", "get_and_start", blocking=True, context=ctx(martin))
+    (record,) = await audit.records()
+    assert record["kind"] == "change"
+    assert record["username"] == "Martin"
+    assert triple(record)[0] == "off"

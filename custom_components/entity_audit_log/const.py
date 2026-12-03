@@ -6,7 +6,7 @@ from typing import Final
 
 DOMAIN: Final = "entity_audit_log"
 NAME: Final = "Entity Audit Log"
-VERSION: Final = "0.1.0"
+VERSION: Final = "0.2.0"
 
 PANEL_URL_PATH: Final = "entity-audit-log"
 PANEL_ELEMENT: Final = "entity-audit-log-panel"

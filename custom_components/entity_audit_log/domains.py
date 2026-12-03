@@ -182,6 +182,16 @@ IGNORED_SERVICE_DOMAINS: frozenset[str] = frozenset(
     {"system_log", "logbook", "profiler", "debugpy"}
 )
 
+
+def is_read_only_name(service: str) -> bool:
+    """Whether a service name says it only reads, such as "list" or "get_items".
+
+    Needed for services that deliver data through an event, which Home Assistant
+    cannot tell apart from commands.
+    """
+    return service.partition("_")[0] in ("get", "list")
+
+
 # Tolerances for comparing a requested value with a reported one.
 TOLERANCES: dict[str, float] = {
     "brightness": 2.0,

@@ -32,6 +32,7 @@ OPTION_STEPS: dict[str, tuple[str, ...]] = {
     ),
     "filtering": (
         "noise_filtering",
+        "record_read_only_calls",
         "restrict_to_included",
         "included_domains",
         "excluded_domains",

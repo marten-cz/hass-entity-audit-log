@@ -57,6 +57,7 @@
         "title": "Filtrování entit",
         "data": {
           "noise_filtering": "Výchozí filtrování šumu",
+          "record_read_only_calls": "Zaznamenávat služby, které jen čtou (list, get)",
           "restrict_to_included": "Auditovat jen zahrnuté domény a entity",
           "included_domains": "Zahrnuté domény",
           "excluded_domains": "Vyloučené domény",

@@ -11,7 +11,7 @@ from collections import OrderedDict, deque
 from collections.abc import Callable, Mapping
 from typing import Any
 
-from homeassistant.core import Context, HomeAssistant, State, callback
+from homeassistant.core import Context, HomeAssistant, State, SupportsResponse, callback
 from homeassistant.util import dt as dt_util
 from homeassistant.util.ulid import ulid_at_time
 
@@ -145,6 +145,10 @@ class AuditEngine:
             return  # internal integration activity: only its effects are audited
         if not self.filters.source_allowed(attribution.source_type):
             return
+        # Checked after the context is remembered, so that a change such a call
+        # causes after all is still recorded and attributed.
+        if not self.settings.record_read_only_calls and self._read_only(domain, service):
+            return
         service_data = limit_payload(
             redact_service_data(domain, service, data), self.settings.max_payload_bytes
         )
@@ -180,6 +184,13 @@ class AuditEngine:
                     attribution,
                     now,
                 )
+
+    def _read_only(self, domain: str, service: str) -> bool:
+        services = self.hass.services
+        return domains.is_read_only_name(service) or (
+            services.has_service(domain, service)
+            and services.supports_response(domain, service) is SupportsResponse.ONLY
+        )
 
     def _command(
         self,

@@ -2,7 +2,13 @@
 
 This project follows [Semantic Versioning](https://semver.org/).
 
-## [0.1.0] - unreleased
+## [0.2.0] - unreleased
+
+- Read-only service calls (`list`, `get_*` and response-only services) are no longer
+  recorded, so cards that poll for data do not fill the log. The new
+  **Record read-only service calls** option, off by default, brings them back.
+
+## [0.1.0] - 2026-12-03
 
 First installable version.
 

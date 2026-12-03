@@ -1116,6 +1116,7 @@ var X = {
 				audit_system: "System account actions",
 				classify_device_changes: "Label context-less changes of device entities as Device (inferred)",
 				noise_filtering: "Default noise filtering",
+				record_read_only_calls: "Record read-only service calls (list, get)",
 				restrict_to_included: "Audit only included domains and entities",
 				included_domains: "Included domains",
 				excluded_domains: "Excluded domains",
@@ -1526,6 +1527,7 @@ var X = {
 				audit_system: "Akce systémových účtů",
 				classify_device_changes: "Označit změny entit zařízení bez kontextu jako Zařízení (odvozeno)",
 				noise_filtering: "Výchozí filtrování šumu",
+				record_read_only_calls: "Zaznamenávat služby, které jen čtou (list, get)",
 				restrict_to_included: "Auditovat jen zahrnuté domény a entity",
 				included_domains: "Zahrnuté domény",
 				excluded_domains: "Vyloučené domény",
@@ -2571,6 +2573,7 @@ var dt = [
 	].map((e) => [e, "bool"])],
 	["filtering", [
 		["noise_filtering", "bool"],
+		["record_read_only_calls", "bool"],
 		["restrict_to_included", "bool"],
 		["included_domains", "domains"],
 		["excluded_domains", "domains"],
