@@ -4,10 +4,10 @@
   "codeowners": ["@marten-cz"],
   "config_flow": true,
   "dependencies": ["frontend", "http", "panel_custom", "websocket_api"],
-  "documentation": "https://github.com/marten-cz/hacs-audit-log",
+  "documentation": "https://github.com/marten-cz/hass-entity-audit-log",
   "integration_type": "service",
   "iot_class": "calculated",
-  "issue_tracker": "https://github.com/marten-cz/hacs-audit-log/issues",
+  "issue_tracker": "https://github.com/marten-cz/hass-entity-audit-log/issues",
   "requirements": [],
   "single_config_entry": true,
   "version": "0.1.0"

@@ -1,5 +1,5 @@
 [project]
-name = "ha-entity-audit-log"
+name = "hass-entity-audit-log"
 version = "0.1.0"
 description = "Entity Audit Log - a Home Assistant custom integration"
 license = "MIT"

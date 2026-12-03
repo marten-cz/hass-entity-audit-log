@@ -44,7 +44,7 @@ in Home Assistant 2026.12.0 with simulated devices.
 
 ## Installation
 
-[![Add repository to HACS on your Home Assistant](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=marten-cz&repository=hacs-audit-log&category=integration)
+[![Add repository to HACS on your Home Assistant](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=marten-cz&repository=hass-entity-audit-log&category=integration)
 
 The button opens this repository in HACS on **your own** Home Assistant (HACS must
 already be [installed](https://www.hacs.xyz/docs/use/)). The first time, My Home
@@ -63,7 +63,7 @@ Assistant (2026.11+).
 
 1. Sign in as an administrator and open **HACS** in the sidebar.
 2. Open the **⋮** menu in the top right corner and select **Custom repositories**.
-3. In **Repository** enter `https://github.com/marten-cz/hacs-audit-log`.
+3. In **Repository** enter `https://github.com/marten-cz/hass-entity-audit-log`.
 4. In **Type** (or **Category**) select **Integration**, then select **Add**.
 5. Close the dialog, search for **Entity Audit Log** and open it.
 6. Select **Download**, confirm the version and restart Home Assistant.

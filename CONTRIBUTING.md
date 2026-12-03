@@ -29,4 +29,4 @@ Panel: add the language to `scripts/gen_translations.py` (or hand-write
 `frontend/src/translations/<code>.json`), register it in
 `frontend/src/services/i18n.ts`; a test checks that all keys exist.
 
-Report problems at <https://github.com/marten-cz/hacs-audit-log/issues>.
+Report problems at <https://github.com/marten-cz/hass-entity-audit-log/issues>.

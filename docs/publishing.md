@@ -1,6 +1,6 @@
 # Publishing and the first release
 
-1. The metadata points at `marten-cz/hacs-audit-log`. In a fork, change those links.
+1. The metadata points at `marten-cz/hass-entity-audit-log`. In a fork, change those links.
 2. Push to the public repository: `git push -u origin main`
 3. On GitHub add a description and topics (`home-assistant`, `hacs`,
    `integration`, `audit-log`), keep Issues enabled, and enable private
