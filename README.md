@@ -44,17 +44,36 @@ in Home Assistant 2026.12.0 with simulated devices.
 
 ## Installation
 
-HACS (called *Marketplace* where it is built into Home Assistant, 2026.11+):
+[![Add repository to HACS on your Home Assistant](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=marten-cz&repository=hacs-audit-log&category=integration)
 
-1. Open HACS → ⋮ → **Custom repositories**.
-2. Add `https://github.com/OWNER/ha-entity-audit-log`, category **Integration**.
-3. Download **Entity Audit Log** and restart Home Assistant.
-4. **Settings → Devices & services → Add integration → Entity Audit Log**.
-5. Complete the short setup form and open **Audit Log** in the sidebar.
+The button opens this repository in HACS on **your own** Home Assistant (HACS must
+already be [installed](https://www.hacs.xyz/docs/use/)). The first time, My Home
+Assistant asks for the address of your instance. Confirm adding the repository,
+select **Download** and restart Home Assistant. Then add the integration:
 
-This repository is installed as a *custom* repository; it is not part of the
-default HACS catalogue. Manual installation, upgrades and removal:
-[docs/installation.md](docs/installation.md).
+[![Add the integration to your Home Assistant](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=entity_audit_log)
+
+Complete the short setup form and open **Audit Log** in the sidebar.
+
+### Add the custom repository by hand
+
+This integration is not part of the default HACS catalogue, so HACS has to be told
+where to find it. HACS is called *Marketplace* where it is built into Home
+Assistant (2026.11+).
+
+1. Sign in as an administrator and open **HACS** in the sidebar.
+2. Open the **⋮** menu in the top right corner and select **Custom repositories**.
+3. In **Repository** enter `https://github.com/marten-cz/hacs-audit-log`.
+4. In **Type** (or **Category**) select **Integration**, then select **Add**.
+5. Close the dialog, search for **Entity Audit Log** and open it.
+6. Select **Download**, confirm the version and restart Home Assistant.
+7. Go to **Settings → Devices & services → Add integration**, search for
+   **Entity Audit Log** and complete the setup form.
+8. Open **Audit Log** in the sidebar. If it is missing, reload the browser tab.
+
+HACS offers updates when a new release is published. Without HACS, see
+[manual installation](docs/installation.md#manual), which also covers upgrades and
+removal.
 
 ## Using it
 

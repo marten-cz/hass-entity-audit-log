@@ -9,7 +9,7 @@ needed on your Home Assistant machine.
 ## Manual
 
 1. Download `entity_audit_log.zip` from the
-   [releases](https://github.com/OWNER/ha-entity-audit-log/releases), or build it with
+   [releases](https://github.com/marten-cz/hacs-audit-log/releases), or build it with
    `python scripts/build_release.py` (Python 3.14).
 2. Unpack it into `<config>/custom_components/entity_audit_log/` (the zip holds the
    files themselves, so create that folder first). For Container installations

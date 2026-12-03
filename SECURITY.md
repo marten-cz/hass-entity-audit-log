@@ -3,7 +3,7 @@
 ## Reporting
 
 Report vulnerabilities privately through
-<https://github.com/OWNER/ha-entity-audit-log/security/advisories/new>. Never
+<https://github.com/marten-cz/hacs-audit-log/security/advisories/new>. Never
 attach a real audit database.
 
 ## Model
