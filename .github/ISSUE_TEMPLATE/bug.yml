@@ -1,0 +1,18 @@
+name: Bug report
+description: Something is recorded wrongly, missing, or broken
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Audit records are sensitive. Remove names, entity IDs and values you do not want public.
+  - type: input
+    attributes: { label: Home Assistant version }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Entity Audit Log version }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: What happened, and what did you expect? }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Sanitized technical details or diagnostics, render: text }

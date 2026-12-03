@@ -1,0 +1,6 @@
+# Newest Home Assistant covered by the pytest plugin at release time (2026.10.4).
+# Newer releases are covered by the end-to-end job.
+pytest-homeassistant-custom-component==0.13.375
+home-assistant-frontend==20260930.5
+ruff==0.17.6
+mypy==2.4.1

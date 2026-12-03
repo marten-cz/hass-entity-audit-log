@@ -1,0 +1,7 @@
+{
+  "domain": "test_thermostat",
+  "name": "Test Thermostat (end-to-end fixture)",
+  "codeowners": [],
+  "documentation": "https://example.invalid",
+  "version": "0.0.1"
+}

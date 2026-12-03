@@ -1,0 +1,14 @@
+{
+  "domain": "entity_audit_log",
+  "name": "Entity Audit Log",
+  "codeowners": ["@OWNER"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http", "panel_custom", "websocket_api"],
+  "documentation": "https://github.com/OWNER/ha-entity-audit-log",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/OWNER/ha-entity-audit-log/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

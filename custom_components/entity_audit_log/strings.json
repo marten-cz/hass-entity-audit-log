@@ -1,0 +1,125 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Entity Audit Log",
+        "description": "Audit history starts now. Everything stays on this Home Assistant instance.",
+        "data": {
+          "audit_user": "User actions",
+          "audit_automation": "Automation actions",
+          "audit_script": "Script actions",
+          "audit_unattributed": "Device-originated and unattributed changes",
+          "retention_days": "Retention (days)",
+          "noise_filtering": "Default noise filtering"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Entity Audit Log is already configured.",
+      "single_instance_allowed": "Only one instance is allowed."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Entity Audit Log",
+        "menu_options": {
+          "general": "General",
+          "sources": "Event sources",
+          "filtering": "Entity filtering",
+          "storage": "Storage",
+          "advanced": "Advanced"
+        }
+      },
+      "general": {
+        "title": "General",
+        "data": {
+          "enabled": "Enable auditing",
+          "live_updates": "Live updates",
+          "default_view": "Default Activity view",
+          "default_range": "Default date range"
+        }
+      },
+      "sources": {
+        "title": "Event sources",
+        "data": {
+          "audit_user": "User actions",
+          "audit_automation": "Automation actions",
+          "audit_script": "Script actions",
+          "audit_api": "Direct API state writes",
+          "audit_device": "Device-originated changes",
+          "audit_unknown": "Changes of unknown origin",
+          "audit_system": "System account actions",
+          "classify_device_changes": "Label context-less changes of device entities as Device (inferred)"
+        }
+      },
+      "filtering": {
+        "title": "Entity filtering",
+        "data": {
+          "noise_filtering": "Default noise filtering",
+          "restrict_to_included": "Audit only included domains and entities",
+          "included_domains": "Included domains",
+          "excluded_domains": "Excluded domains",
+          "included_entities": "Included entities",
+          "excluded_entities": "Excluded entities",
+          "included_attributes": "Included attributes",
+          "excluded_attributes": "Excluded attributes",
+          "record_text_values": "Store values of text entities"
+        }
+      },
+      "storage": {
+        "title": "Storage",
+        "data": {
+          "retention_days": "Retention (days)",
+          "max_db_size_mb": "Maximum database size (MB)"
+        }
+      },
+      "advanced": {
+        "title": "Advanced",
+        "data": {
+          "correlation_window": "Correlation timeout (seconds)",
+          "heuristic_correlation": "Heuristic correlation (marked as inferred)",
+          "queue_limit": "Event queue limit",
+          "rate_limit_per_minute": "Non-user records per entity per minute",
+          "duplicate_window": "Duplicate suppression window (seconds, 0 = off)",
+          "max_payload_bytes": "Maximum service data size (bytes)",
+          "debug_logging": "Debug logging"
+        }
+      }
+    },
+    "error": {
+      "invalid_value": "Invalid value"
+    }
+  },
+  "selector": {
+    "default_view": {
+      "options": {
+        "table": "Table",
+        "timeline": "Timeline"
+      }
+    },
+    "default_range": {
+      "options": {
+        "today": "Today",
+        "yesterday": "Yesterday",
+        "7d": "Last 7 days",
+        "30d": "Last 30 days",
+        "all": "All"
+      }
+    }
+  },
+  "issues": {
+    "queue_full": {
+      "title": "Audit queue is full",
+      "description": "The write queue reached {limit} records and new records are being dropped. Check disk performance or reduce the monitored entities."
+    },
+    "write_failed": {
+      "title": "Audit database cannot be written",
+      "description": "Writing failed: {error}. Records are kept in memory and retried."
+    },
+    "database_recovered": {
+      "title": "Audit database was damaged",
+      "description": "The damaged file was moved to {path} and a new database was created."
+    }
+  }
+}

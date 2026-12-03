@@ -1,0 +1,7 @@
+{
+  "name": "Entity Audit Log",
+  "homeassistant": "2026.6.4",
+  "hide_default_branch": true,
+  "zip_release": true,
+  "filename": "entity_audit_log.zip"
+}

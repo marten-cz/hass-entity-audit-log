@@ -1,0 +1,45 @@
+[project]
+name = "ha-entity-audit-log"
+version = "0.1.0"
+description = "Entity Audit Log - a Home Assistant custom integration"
+license = "MIT"
+requires-python = ">=3.14"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+src = ["custom_components", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "ASYNC", "S", "SIM", "RUF"]
+ignore = ["RUF001", "RUF012"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "ASYNC"]
+"scripts/**" = ["S", "ASYNC", "E501", "UP036"]
+# SQL is assembled only from constant column names; values are always bound.
+"custom_components/entity_audit_log/database.py" = ["S608"]
+"custom_components/entity_audit_log/statistics.py" = ["S608"]
+
+[tool.mypy]
+python_version = "3.14"
+check_untyped_defs = true
+disallow_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_optional = true
+files = ["custom_components/entity_audit_log"]
+
+# Home Assistant aliases voluptuous to probatio; their stubs disagree.
+[[tool.mypy.overrides]]
+module = ["voluptuous", "voluptuous.*", "probatio", "probatio.*"]
+follow_imports = "skip"
+
+[tool.ruff.lint.isort]
+known-first-party = ["custom_components"]

@@ -1,0 +1,44 @@
+# Test environment only. The integration itself needs no YAML.
+homeassistant:
+  name: Home
+  time_zone: Europe/Prague
+  unit_system: metric
+  country: CZ
+
+default_config:
+
+test_thermostat:
+
+script:
+  evening_heating:
+    alias: Evening Heating Script
+    sequence:
+      - action: climate.set_temperature
+        target:
+          entity_id: climate.bedroom
+        data:
+          temperature: 21
+
+automation:
+  - id: heating
+    alias: Heating automation
+    triggers:
+      - trigger: event
+        event_type: heat_now
+    actions:
+      - action: climate.set_temperature
+        target:
+          entity_id: climate.living_room
+        data:
+          temperature: 20
+  - id: night
+    alias: Night Mode
+    triggers:
+      - trigger: event
+        event_type: night_mode
+    actions:
+      - action: climate.set_temperature
+        target:
+          entity_id: climate.bedroom
+        data:
+          temperature: 19

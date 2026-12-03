@@ -1,0 +1,37 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Build and test the frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm test
+          npm run build
+      - name: Test the integration
+        run: |
+          pip install -r requirements/test.txt
+          pytest -q
+      - run: python scripts/build_release.py --publishing --tag "${{ github.event.release.tag_name }}"
+      - name: End-to-end test of the archive that will be published
+        run: python tests/e2e/run_e2e.py
+      - name: Attach the archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" dist/entity_audit_log.zip --clobber

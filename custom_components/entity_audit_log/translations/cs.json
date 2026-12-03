@@ -1,0 +1,125 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Entity Audit Log",
+        "description": "Historie auditu začíná nyní. Všechna data zůstávají v této instanci Home Assistant.",
+        "data": {
+          "audit_user": "Akce uživatelů",
+          "audit_automation": "Akce automatizací",
+          "audit_script": "Akce skriptů",
+          "audit_unattributed": "Změny ze zařízení a bez známého původce",
+          "retention_days": "Doba uchování (dny)",
+          "noise_filtering": "Výchozí filtrování šumu"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Entity Audit Log je už nastaven.",
+      "single_instance_allowed": "Povolena je pouze jedna instance."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Entity Audit Log",
+        "menu_options": {
+          "general": "Obecné",
+          "sources": "Zdroje událostí",
+          "filtering": "Filtrování entit",
+          "storage": "Úložiště",
+          "advanced": "Pokročilé"
+        }
+      },
+      "general": {
+        "title": "Obecné",
+        "data": {
+          "enabled": "Zapnout auditování",
+          "live_updates": "Živé aktualizace",
+          "default_view": "Výchozí zobrazení aktivity",
+          "default_range": "Výchozí časové období"
+        }
+      },
+      "sources": {
+        "title": "Zdroje událostí",
+        "data": {
+          "audit_user": "Akce uživatelů",
+          "audit_automation": "Akce automatizací",
+          "audit_script": "Akce skriptů",
+          "audit_api": "Přímé zápisy stavu přes API",
+          "audit_device": "Změny ze zařízení",
+          "audit_unknown": "Změny neznámého původu",
+          "audit_system": "Akce systémových účtů",
+          "classify_device_changes": "Označit změny entit zařízení bez kontextu jako Zařízení (odvozeno)"
+        }
+      },
+      "filtering": {
+        "title": "Filtrování entit",
+        "data": {
+          "noise_filtering": "Výchozí filtrování šumu",
+          "restrict_to_included": "Auditovat jen zahrnuté domény a entity",
+          "included_domains": "Zahrnuté domény",
+          "excluded_domains": "Vyloučené domény",
+          "included_entities": "Zahrnuté entity",
+          "excluded_entities": "Vyloučené entity",
+          "included_attributes": "Zahrnuté atributy",
+          "excluded_attributes": "Vyloučené atributy",
+          "record_text_values": "Ukládat hodnoty textových entit"
+        }
+      },
+      "storage": {
+        "title": "Úložiště",
+        "data": {
+          "retention_days": "Doba uchování (dny)",
+          "max_db_size_mb": "Maximální velikost databáze (MB)"
+        }
+      },
+      "advanced": {
+        "title": "Pokročilé",
+        "data": {
+          "correlation_window": "Časový limit korelace (sekundy)",
+          "heuristic_correlation": "Heuristická korelace (označená jako odvozená)",
+          "queue_limit": "Limit fronty událostí",
+          "rate_limit_per_minute": "Záznamů bez uživatele na entitu za minutu",
+          "duplicate_window": "Okno potlačení duplicit (sekundy, 0 = vypnuto)",
+          "max_payload_bytes": "Maximální velikost dat služby (bajty)",
+          "debug_logging": "Ladicí protokolování"
+        }
+      }
+    },
+    "error": {
+      "invalid_value": "Neplatná hodnota"
+    }
+  },
+  "selector": {
+    "default_view": {
+      "options": {
+        "table": "Tabulka",
+        "timeline": "Časová osa"
+      }
+    },
+    "default_range": {
+      "options": {
+        "today": "Dnes",
+        "yesterday": "Včera",
+        "7d": "Posledních 7 dní",
+        "30d": "Posledních 30 dní",
+        "all": "Vše"
+      }
+    }
+  },
+  "issues": {
+    "queue_full": {
+      "title": "Fronta auditu je plná",
+      "description": "Zapisovací fronta dosáhla {limit} záznamů a nové záznamy se zahazují. Zkontrolujte výkon disku nebo omezte sledované entity."
+    },
+    "write_failed": {
+      "title": "Do databáze auditu nelze zapisovat",
+      "description": "Zápis selhal: {error}. Záznamy zůstávají v paměti a zápis se opakuje."
+    },
+    "database_recovered": {
+      "title": "Databáze auditu byla poškozena",
+      "description": "Poškozený soubor byl přesunut do {path} a byla vytvořena nová databáze."
+    }
+  }
+}
